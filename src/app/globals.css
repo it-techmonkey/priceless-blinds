@@ -91,7 +91,21 @@ input:focus-visible {
   }
 }
 
+.christmas-snow {
+  animation: christmas-snowfall linear infinite;
+}
+
+@keyframes christmas-snowfall {
+  to {
+    transform: translate3d(24px, 760px, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .christmas-snow {
+    display: none;
+  }
+
   .whatsapp-float,
   .whatsapp-float::before {
     animation: none;

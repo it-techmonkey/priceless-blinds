@@ -7,22 +7,26 @@ import {
   BLACK_FRIDAY_CTA_LABEL,
   BLACK_FRIDAY_QUOTE_HREF,
   BLACK_FRIDAY_THEME,
+  CHRISTMAS_THEME,
 } from "../../config/seasonal";
 import { HeroBlackFridayDecor, SaleTagIcon } from "../black-friday-decor";
+import { HeroChristmasDecor, SeasonHeading } from "../christmas-decor";
 
 // Keep each banner's image, copy, and collection link together for easy updates.
 const slides = [
   {
-    image: "/home/hero-roller-v2.webp",
+    image: CHRISTMAS_THEME ? "/home/hero-christmas-roller.webp" : "/home/hero-roller-v2.webp",
     title: "Refresh Your Home.",
     subtitle: BLACK_FRIDAY_THEME ? "Start This Black Friday." : "Beautiful Blinds Made to Fit.",
     description: "Give your windows the finish they deserve. Choose beautiful made-to-measure blinds and let our Dublin team take care of the measuring and fitting. Get your free quote today.",
     href: "/ireland-blinds-quality-blinds-in-dublin",
     linkLabel: "Explore Collections",
     label: "Made-to-measure blinds",
+    season: "Christmas Sale",
+    mobilePosition: "object-[86%_center]",
   },
   {
-    image: "/home/hero-wooden-v2.webp",
+    image: CHRISTMAS_THEME ? "/home/hero-christmas-wooden.webp" : "/home/hero-wooden-v2.webp",
     title: "Bring Home the Warmth.",
     subtitle: "Choose Wooden Blinds.",
     description: BLACK_FRIDAY_THEME
@@ -31,9 +35,11 @@ const slides = [
     href: "/wooden-blinds-in-dublin-ireland",
     linkLabel: "Explore Wooden Blinds",
     label: "Wooden blinds",
+    season: "Christmas Sale",
+    mobilePosition: "object-[86%_center]",
   },
   {
-    image: "/home/hero-roman-v2.webp",
+    image: CHRISTMAS_THEME ? "/home/hero-christmas-roman.webp" : "/home/hero-roman-v2.webp",
     title: "A Fresh Look.",
     subtitle: "For Every Room.",
     description: BLACK_FRIDAY_THEME
@@ -42,7 +48,24 @@ const slides = [
     href: "/ireland-blinds-quality-blinds-in-dublin",
     linkLabel: "Find Your Blinds",
     label: "Blinds for every style",
+    season: "Christmas Sale",
+    mobilePosition: "object-[86%_center]",
   },
+  ...(CHRISTMAS_THEME
+    ? [
+        {
+          image: "/home/hero-new-year.webp",
+          title: "New Year, New View.",
+          subtitle: "Start Fresh at Home.",
+          description: "Welcome the year with windows that look their best. Choose made-to-measure blinds and let our Dublin team take care of the measuring and fitting.",
+          href: "/ireland-blinds-quality-blinds-in-dublin",
+          linkLabel: "Explore Collections",
+          label: "New Year",
+          season: "Happy New Year",
+          mobilePosition: "object-[68%_center]",
+        },
+      ]
+    : []),
 ];
 
 const rotationDelay = 6000;
@@ -174,13 +197,14 @@ export function HeroSection() {
                 preload={index === 0}
                 quality={90}
                 sizes="(max-width: 767px) 1400px, (max-width: 1023px) 1100px, 100vw"
-                className="object-cover object-[75%_center]"
+                className={`object-cover ${CHRISTMAS_THEME ? `${slide.mobilePosition} md:object-[75%_center]` : "object-[75%_center]"}`}
               />
               <div
-                className="absolute inset-0 bg-[#0f0f0f]/65 md:bg-transparent md:bg-gradient-to-r md:from-[rgba(15,15,15,0.86)] md:via-[rgba(15,15,15,0.56)] md:to-[rgba(15,15,15,0.16)]"
+                className={`absolute inset-0 md:bg-transparent md:bg-gradient-to-r md:from-[rgba(15,15,15,0.86)] ${CHRISTMAS_THEME ? "bg-[#0f0f0f]/55 md:via-[rgba(15,15,15,0.4)] md:to-[rgba(15,15,15,0)]" : "bg-[#0f0f0f]/65 md:via-[rgba(15,15,15,0.56)] md:to-[rgba(15,15,15,0.16)]"}`}
               />
 
               <div className="relative mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 pb-28 pt-12 text-center md:items-start md:px-12 md:pb-28 md:pt-20 md:text-left">
+                {CHRISTMAS_THEME ? <SeasonHeading>{slide.season}</SeasonHeading> : null}
                 <div className="pb-7">
                   <div className="flex max-w-full items-center rounded-[2px] border border-[rgba(255,255,255,0.2)] bg-[rgba(255,255,255,0.1)] px-[17px] py-[9px] backdrop-blur-[2px]">
                     {BLACK_FRIDAY_THEME ? (
@@ -241,6 +265,7 @@ export function HeroSection() {
       </div>
 
       {BLACK_FRIDAY_THEME ? <div className="pointer-events-none absolute inset-0 z-20"><HeroBlackFridayDecor /></div> : null}
+      {CHRISTMAS_THEME ? <div className="pointer-events-none absolute inset-0 z-20"><HeroChristmasDecor /></div> : null}
 
       <div className="absolute inset-x-0 bottom-6 z-30 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-5 md:px-12">
         <div className="flex items-center" role="group" aria-label="Choose a banner">
