@@ -15,7 +15,7 @@ import { HeroChristmasDecor, SeasonHeading } from "../christmas-decor";
 // Keep each banner's image, copy, and collection link together for easy updates.
 const slides = [
   {
-    image: CHRISTMAS_THEME ? "/home/hero-christmas-roller.webp" : "/home/hero-roller-v2.webp",
+    image: CHRISTMAS_THEME ? "/home/hero-christmas-roller-v2.webp" : "/home/hero-roller-v2.webp",
     title: "Refresh Your Home.",
     subtitle: BLACK_FRIDAY_THEME ? "Start This Black Friday." : "Beautiful Blinds Made to Fit.",
     description: "Give your windows the finish they deserve. Choose beautiful made-to-measure blinds and let our Dublin team take care of the measuring and fitting. Get your free quote today.",
@@ -26,7 +26,7 @@ const slides = [
     mobilePosition: "object-[86%_center]",
   },
   {
-    image: CHRISTMAS_THEME ? "/home/hero-christmas-wooden.webp" : "/home/hero-wooden-v2.webp",
+    image: CHRISTMAS_THEME ? "/home/hero-christmas-wooden-v2.webp" : "/home/hero-wooden-v2.webp",
     title: "Bring Home the Warmth.",
     subtitle: "Choose Wooden Blinds.",
     description: BLACK_FRIDAY_THEME
@@ -39,7 +39,7 @@ const slides = [
     mobilePosition: "object-[86%_center]",
   },
   {
-    image: CHRISTMAS_THEME ? "/home/hero-christmas-roman.webp" : "/home/hero-roman-v2.webp",
+    image: CHRISTMAS_THEME ? "/home/hero-christmas-roman-v2.webp" : "/home/hero-roman-v2.webp",
     title: "A Fresh Look.",
     subtitle: "For Every Room.",
     description: BLACK_FRIDAY_THEME
@@ -54,7 +54,7 @@ const slides = [
   ...(CHRISTMAS_THEME
     ? [
         {
-          image: "/home/hero-new-year.webp",
+          image: "/home/hero-new-year-v3.webp",
           title: "New Year, New View.",
           subtitle: "Start Fresh at Home.",
           description: "Welcome the year with windows that look their best. Choose made-to-measure blinds and let our Dublin team take care of the measuring and fitting.",
